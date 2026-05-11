@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --deep-rose: #ff416c;
+            --soft-white: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, var(--primary-pink), #ffc3a0);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Animasi Hati Berjatuhan */
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+            max-width: 400px;
+            border: 2px solid white;
+        }
+
+        h1 { color: var(--deep-rose); margin-bottom: 10px; }
+        p { color: #555; line-height: 1.6; }
+
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-around;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background: var(--deep-rose);
+            color: white;
+        }
+
+        #noBtn {
+            background: #ddd;
+            color: #777;
+            position: absolute;
+            right: 20px;
+        }
+
+        .hidden { display: none; }
+
+        #finalMessage h2 { color: var(--deep-rose); }
+    </style>
+</head>
+<body>
+
+    <!-- Konten Utama -->
+    <div class="container" id="mainCard">
+        <div id="questionArea">
+            <h1>Halo Rachel! ✨</h1>
+            <p>Aku cuma mau tanya satu hal kecil...</p>
+            <p><strong>"Mau ngga jadi alasan aku tersenyum hari ini?"</strong></p>
+            
+            <div class="btn-container">
+                <button id="yesBtn" onclick="showLove()">Mau!</button>
+                <button id="noBtn" onmouseover="moveButton()">Ngga</button>
+            </div>
+        </div>
+
+        <div id="finalMessage" class="hidden">
+            <h2>Yay! ❤️</h2>
+            <p>Terima kasih ya! Kamu baru saja membuat hari ini jadi lebih indah.</p>
+            <p><em>"In every universe, I'd still choose you."</em></p>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi membuat animasi hati jatuh
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // Fungsi membuat tombol "Ngga" lari
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Fungsi ketika tombol "Mau" diklik
+        function showLove() {
+            document.getElementById('questionArea').classList.add('hidden');
+            document.getElementById('finalMessage').classList.remove('hidden');
+            
+            // Tambah banyak hati saat diklik
+            for(let i=0; i<50; i++) {
+                setTimeout(createHeart, i * 20);
+            }
+        }
+    </script>
+</body>
+</html>
